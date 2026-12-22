@@ -1,0 +1,13 @@
+# Write a single test log entry
+logger "Test log message for populating /var/log"
+
+# Generate 1,000 log lines in a loop
+for i in {1..1000}; do logger "Dummy log entry number $i"; done
+
+# Ensure the directory exists
+mkdir -p ~/.cache/test_data
+
+# Create 100 small dummy cache files (1MB each)
+for i in {1..100}; do
+  dd if=/dev/zero of=~/.cache/test_data/cache_file_$i.tmp bs=1M count=1 status=none
+done

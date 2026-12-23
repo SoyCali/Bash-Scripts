@@ -1,0 +1,11 @@
+#!/bin/bash
+
+# a. Create ~/bin, move the scripts there, and make them executable
+mkdir -p ~/bin
+mv create_user.sh delete_user.sh ~/bin/
+chmod +x ~/bin/create_user.sh ~/bin/delete_user.sh
+
+# b. Append ~/bin to PATH in ~/.bashrc (if not already present)
+if ! grep -q 'export PATH="$HOME/bin:$PATH"' ~/.bashrc; then
+    echo 'export PATH="$HOME/bin:$PATH"' >> ~/.bashrc
+fi

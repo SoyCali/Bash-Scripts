@@ -23,3 +23,15 @@ EOF
 else
     echo "Custom environment is already in $TARGET_FILE."
 fi
+
+# 2. Ensure login shells also source ~/.bashrc
+touch "$PROFILE"
+if ! grep -Fq '. "$HOME/.bashrc"' "$PROFILE" && ! grep -Fq 'source ~/.bashrc' "$PROFILE"; then
+    cat << 'EOF' >> "$PROFILE"
+
+# Load ~/.bashrc for login shells
+if [ -f "$HOME/.bashrc" ]; then
+    . "$HOME/.bashrc"
+fi
+EOF
+fi

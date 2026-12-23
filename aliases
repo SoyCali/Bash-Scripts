@@ -1,0 +1,9 @@
+# ~/.aliases - shortcuts, sourced from ~/.bashrc
+alias lrt='ls -lrt'
+alias la='ls -a'
+alias cls='clear'
+
+# Navigation shortcuts (absolute paths work from any directory)
+alias desktop='cd "$HOME/Desktop"'
+alias downloads='cd "$HOME/Downloads"'
+alias documents='cd "$HOME/Documents"'
